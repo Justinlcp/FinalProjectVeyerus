@@ -9,8 +9,8 @@ public class SimulationEngine {
     private int tickCount = 0;
     private int generation = 0;
 
-    private static final double FEED_DISTANCE = 10;
-    private static final double ENERGY_PER_TICK = 1;
+    private static final double FEED_DISTANCE = 14;
+    private static final double ENERGY_PER_TICK = 0.5;
 
     private double foodRespawnChance = 0.2;
 
@@ -44,7 +44,7 @@ public class SimulationEngine {
         if (Math.random() < foodRespawnChance) {
             environment.addFood(new Food(
                 Math.random() * environment.getWidth(),
-                Math.random() * environment.getHeight(), 10));
+                Math.random() * environment.getHeight(), 20));
         }
     }
 
