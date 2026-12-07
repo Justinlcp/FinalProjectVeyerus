@@ -11,6 +11,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.Pane;
 import javafx.scene.control.Label;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.XYChart;
 
 /**
  *
@@ -36,15 +38,20 @@ public class MainController {
     @FXML private Button pauseButton;
     @FXML private Button resetButton;
     
+     @FXML private LineChart<Number, Number> populationChart;
+    private final XYChart.Series<Number, Number> populationSeries = new XYChart.Series<>();
+    
     private static final double ARENA_W = 600;
     private static final double ARENA_H = 400;
 
     private final SimulationView view = new SimulationView();
     private SimulationEngine engine;
     private AnimationTimer timer;
+    private ControlPanelView controls;
     
     @FXML 
     public void initialize() {
+        controls = new ControlPanelView(foodSlider, populationSlider, speedSlider);
         resetButton.setOnAction(e -> onReset());
         startButton.setOnAction(e -> onStart());
         pauseButton.setOnAction(e -> onPause());
@@ -58,28 +65,36 @@ public class MainController {
                 if (now - last >= 1_000_000_000L / ticksPerSecond) {
                     engine.tick();
                     refresh();
+                    populationSeries.getData().add(
+                        new XYChart.Data<>(engine.getTickCount(), engine.getEnvironment().getOrganisms().size()));
+                    if (populationSeries.getData().size() > 300) {
+                        populationSeries.getData().remove(0);
+                    }
                     last = now;
                 }
             }
         };
-        foodSlider.valueProperty().addListener((obs, oldVal,newVal) -> engine.setFoodRespawnChance(newVal.doubleValue()/100.0) );
+        controls.onFoodChanged(chance -> engine.setFoodRespawnChance(chance));
+        populationSeries.setName("Population");
+        populationChart.getData().add(populationSeries);
         onReset();
     }
 
     private void onReset() {   
         timer.stop();
+        populationSeries.getData().clear();
         Environment env = new Environment(ARENA_W, ARENA_H);
-        for (int i = 0; i < populationSlider.getValue(); i++) {
+        for (int i = 0; i < controls.getPopulationCount() ; i++) {
             Gene gene = new Gene(1 + Math.random() * 3, 0.5 + Math.random(), 1 + Math.random() * 3);
             env.addOrganism(new Organism(Math.random() * ARENA_W, Math.random() * ARENA_H, 50, gene));
         }
         
-        for (int i = 0; i < foodSlider.getValue(); i++) {
-            env.addFood(new Food(Math.random() * ARENA_W, Math.random() * ARENA_H, 10));
+        for (int i = 0;i<controls.getFoodCount(); i++) {
+            env.addFood(new Food(Math.random() * ARENA_W, Math.random() * ARENA_H, 20));
         }
         
         engine = new SimulationEngine(env);
-        engine.setFoodRespawnChance(foodSlider.getValue()/100.0 );
+        engine.setFoodRespawnChance(controls.getFoodRespawnChance());
         
         refresh();
     }
