@@ -11,6 +11,7 @@ public class SimulationEngine {
 
     private static final double FEED_DISTANCE = 14;
     private static final double ENERGY_PER_TICK = 0.5;
+    private static final double RESPAWN_FOOD_VALUE = 20;
 
     private double foodRespawnChance = 0.2;
 
@@ -18,7 +19,9 @@ public class SimulationEngine {
         this.environment = environment;
     }
 
-    public void setFoodRespawnChance(double chance) { this.foodRespawnChance = chance; }
+    public void setFoodRespawnChance(double chance) {
+        this.foodRespawnChance = Math.max(0, Math.min(1, chance));
+    }
 
     public void tick() {
         tickCount++;
@@ -44,9 +47,11 @@ public class SimulationEngine {
         if (Math.random() < foodRespawnChance) {
             environment.addFood(new Food(
                 Math.random() * environment.getWidth(),
-                Math.random() * environment.getHeight(), 20));
+                Math.random() * environment.getHeight(), RESPAWN_FOOD_VALUE));
         }
     }
+
+    public boolean isExtinct() { return environment.getOrganisms().isEmpty(); }
 
     public Environment getEnvironment() { return environment; }
     public int getTickCount() { return tickCount; }
