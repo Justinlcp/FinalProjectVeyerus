@@ -1,70 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.chart.LineChart?>
-<?import javafx.scene.chart.NumberAxis?>
 
-<BorderPane prefHeight="560.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reeves.finalprojectveyerus.MainController">
+
+<BorderPane prefHeight="650.0" prefWidth="1240.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reeves.finalprojectveyerus.MainController">
+    <padding>
+        <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+    </padding>
 
     <top>
-        <VBox spacing="8" style="-fx-padding: 10;">
-            <Label style="-fx-font-size: 20; -fx-font-weight: bold;" text="VeyeRus" textFill="#c90000" underline="true" />
-            <HBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="48.0" prefWidth="698.0" spacing="85.0">
-                <VBox>
-                    <Label text="Speed" />
-                    <Slider fx:id="speedSlider" max="10" min="0" value="5" />
-                </VBox>
-                <VBox>
-                    <Label text="Food" />
-                    <Slider fx:id="foodSlider" max="100" min="0" value="40" />
-                </VBox>
-                <VBox>
-                    <Label text="Population" />
-                    <Slider fx:id="populationSlider" max="100" min="0" value="20" />
-                </VBox>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
             <padding>
-               <Insets left="105.0" />
+                <Insets bottom="12.0" />
             </padding>
-            </HBox>
-        </VBox>
+            <Label styleClass="title" text="VeyeRus" />
+            <Label styleClass="subtitle" text="Watch a colony of microbes evolve" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="statusLabel" styleClass="status" text="Ready" />
+        </HBox>
     </top>
 
+
     <left>
-        <VBox prefHeight="207.0" prefWidth="150.0" spacing="30.0" style="-fx-padding: 10;">
-            <Label fx:id="populationLabel" text="Population: 20" />
-            <Label fx:id="generationLabel" text="Generations: 0" />
-            <Label fx:id="foodLabel" text="Food: 40" />
-            <Label fx:id="avgSpeedLabel" text="Avg speed: -" />
+        <VBox prefWidth="210.0" spacing="12.0">
+            <padding>
+                <Insets right="14.0" />
+            </padding>
+            <VBox spacing="6.0" styleClass="card">
+                <Label styleClass="card-title" text="COLONY" />
+                <Label fx:id="populationLabel" text="Population: 20" />
+                <Label fx:id="generationLabel" text="Generation: 0" />
+                <Label fx:id="foodLabel" text="Food: 40" />
+            </VBox>
+            <VBox spacing="6.0" styleClass="card">
+                <Label styleClass="card-title" text="AVERAGE GENES" />
+                <Label fx:id="avgSpeedLabel" text="Avg speed: -" />
+                <Label fx:id="avgEfficiencyLabel" text="Avg efficiency: -" />
+                <Label fx:id="avgSizeLabel" text="Avg size: -" />
+            </VBox>
+            <VBox spacing="8.0" styleClass="card">
+                <Label styleClass="card-title" text="CONTROLS" />
+                <HBox spacing="6.0">
+                    <Label text="Speed" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="speedValueLabel" styleClass="value" text="5" />
+                </HBox>
+                <Slider fx:id="speedSlider" max="10" min="1" value="5" />
+                <HBox spacing="6.0">
+                    <Label text="Food" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="foodValueLabel" styleClass="value" text="40" />
+                </HBox>
+                <Slider fx:id="foodSlider" max="100" min="0" value="40" />
+                <HBox spacing="6.0">
+                    <Label text="Population" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="populationValueLabel" styleClass="value" text="20" />
+                </HBox>
+                <Slider fx:id="populationSlider" max="100" min="1" value="20" />
+                <Label styleClass="hint" text="Population applies on Reset" wrapText="true" />
+            </VBox>
         </VBox>
     </left>
-    
-    <right>
-        
-        <LineChart fx:id= "populationChart"  prefWidth ="300" title="Population over time"   createSymbols = "false" animated="false">
-            
-            <xAxis><NumberAxis label="Tick" /></xAxis>
-            <yAxis><NumberAxis label="Organisms" /></yAxis>
-        </LineChart>
-    </right>
 
     <center>
-        <Pane fx:id="arenaPane" minHeight="400.0" minWidth="600.0" maxHeight="400.0" maxWidth="600.0" prefHeight="400.0" prefWidth="600.0" 
-              style="-fx-background-color: #EFF3EE; -fx-border-color: black;" />
+        <VBox spacing="8.0">
+            <Pane fx:id="arenaPane" maxHeight="400.0" maxWidth="600.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="600.0" styleClass="arena" />
+            <HBox fx:id="legendBox" alignment="CENTER_LEFT" maxWidth="600.0" spacing="12.0" />
+            <Label fx:id="inspectorLabel" maxWidth="600.0" styleClass="hint" text="Pause, then click an organism to inspect it" wrapText="true" />
+        </VBox>
     </center>
 
+    <right>
+        <VBox prefWidth="330.0" spacing="10.0">
+            <padding>
+                <Insets left="14.0" />
+            </padding>
+            <LineChart fx:id="populationChart" animated="false" createSymbols="false" prefHeight="270.0" title="Population over time">
+                <xAxis>
+                    <NumberAxis label="Tick" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Organisms" />
+                </yAxis>
+            </LineChart>
+            <LineChart fx:id="geneChart" animated="false" createSymbols="false" prefHeight="270.0" title="Average genes over time">
+                <xAxis>
+                    <NumberAxis label="Tick" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Gene value" />
+                </yAxis>
+            </LineChart>
+        </VBox>
+    </right>
+
     <bottom>
-        <HBox alignment="CENTER" prefHeight="0.0" prefWidth="0.0" spacing="10" style="-fx-padding: 10;">
+        <HBox alignment="CENTER" spacing="10.0">
+            <padding>
+                <Insets top="12.0" />
+            </padding>
             <Button fx:id="resetButton" text="Reset" />
-            <Button fx:id="startButton" text="Start" />
+            <Button fx:id="startButton" styleClass="button-primary" text="Start" />
             <Button fx:id="pauseButton" text="Pause" />
         </HBox>
     </bottom>
-
+    
+    
+    
 </BorderPane>
