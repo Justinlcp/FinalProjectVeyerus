@@ -1,0 +1,55 @@
+
+.root {
+    -fx-background-color: #EFF3EE;
+    -fx-font-family: "Segoe UI", "Helvetica", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #16292B;
+}
+.label { -fx-text-fill: #16292B; }
+.title { -fx-font-size: 28px; -fx-font-weight: bold; }
+.subtitle { -fx-text-fill: #4E6567; -fx-font-size: 14px; }
+.status { -fx-font-weight: bold; -fx-text-fill: #1F7A7A; -fx-font-size: 14px; }
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #C3D2CA;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+.card-title { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #4E6567; }
+.value { -fx-font-weight: bold; }
+.hint { -fx-text-fill: #4E6567; -fx-font-size: 12px; }
+
+.arena {
+    -fx-background-color: #FBFCFA;
+    -fx-border-color: #16292B;
+    -fx-border-width: 2;
+}
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #16292B;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 22;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #E4ECE7; }
+.button-primary { -fx-background-color: #1F7A7A; -fx-border-color: #1F7A7A; -fx-text-fill: white; }
+.button-primary:hover { -fx-background-color: #176363; }
+.button:disabled { -fx-opacity: 0.4; }
+
+.slider .track { -fx-background-color: #C3D2CA; }
+.slider .thumb { -fx-background-color: #B0286B; }
+
+.chart { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #C3D2CA; -fx-border-radius: 10; }
+.chart-title { -fx-font-size: 14px; -fx-font-weight: bold; }
+.chart-series-line { -fx-stroke-width: 2.5px; }
+#populationChart .default-color0.chart-series-line { -fx-stroke: #B0286B; }
+#populationChart .default-color0.chart-legend-item-symbol { -fx-background-color: #B0286B; }
+#geneChart .default-color0.chart-series-line { -fx-stroke: #1F7A7A; }
+#geneChart .default-color0.chart-legend-item-symbol { -fx-background-color: #1F7A7A; }
+#geneChart .default-color1.chart-series-line { -fx-stroke: #D9992B; }
+#geneChart .default-color1.chart-legend-item-symbol { -fx-background-color: #D9992B; }
+#geneChart .default-color2.chart-series-line { -fx-stroke: #34495E; }
+#geneChart .default-color2.chart-legend-item-symbol { -fx-background-color: #34495E; }
