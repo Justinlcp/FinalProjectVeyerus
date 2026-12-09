@@ -27,4 +27,13 @@ public class SimulationEngineTest {
         assertEquals(0, env.getFood().size());
         assertTrue(o.getEnergy() > 50);
     }
+
+    @Test
+    void colonyIsExtinctOnlyWhenNoOrganismsRemain() {
+        Environment env = new Environment(100, 100);
+        SimulationEngine engine = new SimulationEngine(env);
+        assertTrue(engine.isExtinct());
+        env.addOrganism(new Organism(10, 10, 50, new Gene(1, 1, 1)));
+        assertFalse(engine.isExtinct());
+    }
 }

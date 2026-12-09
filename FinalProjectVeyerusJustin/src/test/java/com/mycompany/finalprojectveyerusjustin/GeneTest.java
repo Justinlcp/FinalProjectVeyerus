@@ -23,4 +23,12 @@ public class GeneTest {
         assertEquals(3, mutated.getFoodEfficiency(), 0.25);
         assertEquals(3, mutated.getSize(), 0.25);
     }
+
+    @Test
+    void valuesAreClampedToSafeRange() {
+        Gene g = new Gene(-5, 100, 0);
+        assertEquals(Gene.MIN_SPEED, g.getSpeed(), 0.0001);
+        assertEquals(Gene.MAX_EFFICIENCY, g.getFoodEfficiency(), 0.0001);
+        assertEquals(Gene.MIN_SIZE, g.getSize(), 0.0001);
+    }
 }
